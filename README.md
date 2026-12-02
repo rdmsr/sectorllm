@@ -16,7 +16,7 @@ It can run the [stories260K](https://huggingface.co/karpathy/tinyllamas/blob/mai
 ## How it works
 The boot sector loads the model data from disk into high memory, then runs a full transformer forward pass for each token.
 
-A python script (`quantize.py`) packs the model into a custom binary format designed for minimal decoding overhead, Weights are quantized to int8 with a global absmax scale, lookup tables for `exp` and `silu` are precomputed and embedded directly, and the Q/K/V and gate/up weight matrices are fused so the assembly can issue a single matmul call rather than three.
+A python script (`quantize.py`) packs the model into a custom binary format designed for minimal decoding overhead, using quantification (int8) and lookup tables (for math functions).
 
 The CPU is switched into unreal mode so that the KV cache can fit in memory, previously it was quantized to int8 to minimize memory usage, but this was removed for maximum golfing.
 
@@ -36,3 +36,4 @@ Don't forget to add your name to the code ;)
 Cheating includes:
 - self-decompression tricks
 - moving inference logic to the python script
+- Using LLMs
